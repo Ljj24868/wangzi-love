@@ -1,8 +1,5 @@
-圣诞树网页部署包
-- index.html：网页入口
-- photos/photo-1.jpg 至 photo-4.jpg：用户提供的四张照片，按上传顺序
-- media/christmas-music.mp3：从用户提供的视频中提取的音轨
-
-本地预览：解压后用浏览器打开 index.html。
-GitHub Pages：将解压后的 index.html、photos 文件夹和 media 文件夹上传到仓库根目录。
-音乐需要用户点击“播放音乐”后启动（浏览器通常禁止网页未经操作自动播放声音）。
+真实立体圣诞树网页部署包
+1. 将 index.html、assets、photos、media 一起上传到 GitHub 仓库根目录。
+2. 保持 GitHub Pages 指向 main 分支 / (root)。
+3. 打开网页后，点击底部音乐区域即可播放；点击四个照片相框可放大；点击中央礼物盒触发惊喜。
+说明：场景图作为视觉主体，照片热点、礼物、音乐、祝福与飘雪为网页交互层。
