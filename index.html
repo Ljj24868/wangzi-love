@@ -1,85 +1,83 @@
 <!doctype html>
-<html lang="zh-CN">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<meta name="theme-color" content="#07152b">
-<title>Merry Christmas</title>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#061326"><title>Merry Christmas · wzj</title>
 <style>
-*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#07152b;font-family:system-ui,"Microsoft YaHei",sans-serif}
-.stage{position:relative;width:100%;height:100dvh;display:flex;align-items:center;justify-content:center;background:radial-gradient(ellipse at 50% 45%,#173b58,#07152b 72%);overflow:hidden}
-.poster{position:relative;height:100%;width:min(100vw,80vh);aspect-ratio:4/5;max-width:100vw;max-height:100dvh}
-.poster img.scene{width:100%;height:100%;object-fit:contain;display:block;filter:saturate(1.04)}
-#snow{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2}
-.hotspot{position:absolute;z-index:5;border:0;background:transparent;cursor:pointer;padding:0}
-.hotspot:focus-visible{outline:2px solid #ffe49a;border-radius:12px}
-.photo1{left:29%;top:27%;width:18%;height:14%;transform:rotate(-2deg)}
-.photo2{left:55%;top:29%;width:19%;height:14%;transform:rotate(1deg)}
-.photo3{left:27%;top:47%;width:19%;height:15%;transform:rotate(2deg)}
-.photo4{left:57%;top:48%;width:19%;height:15%;transform:rotate(-2deg)}
-.gift{left:38%;top:63%;width:25%;height:13%}
-.music{left:31%;bottom:3%;width:19%;height:5%}
-.hand{left:8%;bottom:3%;width:22%;height:5%}
-.photos-toggle{left:51%;bottom:3%;width:20%;height:5%}
-.bless{right:7%;bottom:3%;width:20%;height:5%}
-.lightbox,.surprise{position:fixed;inset:0;display:none;align-items:center;justify-content:center;z-index:10;background:#020711eF;backdrop-filter:blur(9px);padding:22px}
-.lightbox.show,.surprise.show{display:flex}
-.lightbox img{max-width:min(88vw,680px);max-height:86vh;object-fit:contain;border:8px solid #ffe5a1;border-radius:5px;box-shadow:0 0 35px #ffc85b99}
-.card{max-width:390px;width:90%;padding:32px 24px;text-align:center;color:#fff0c9;background:linear-gradient(145deg,#163e3b,#08172a);border:1px solid #ffdf91;border-radius:22px;box-shadow:0 0 55px #ffc85b77;animation:pop .55s ease both}
-.card .emoji{font-size:62px;animation:bob 2.8s ease-in-out infinite}
-.card h2{letter-spacing:2px}.card p{line-height:1.9}
-.card button{border:1px solid #ffdc8a;border-radius:30px;background:#5b3d19;color:#fff1c8;padding:10px 25px;font-size:15px}
-@keyframes pop{from{opacity:0;transform:translateY(18px) scale(.9)}to{opacity:1;transform:none}}
-@keyframes bob{50%{transform:translateY(-8px) rotate(4deg)}}
-#toast{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:8;color:#fff0c9;background:#09192bd9;border:1px solid #e9c66e;border-radius:30px;padding:9px 15px;font-size:12px;opacity:0;transition:opacity .3s;pointer-events:none}
-#toast.show{opacity:1}
-@media(max-aspect-ratio:4/5){.poster{width:100vw;height:auto;max-height:100dvh}.poster img.scene{width:100%;height:auto;max-height:100dvh;object-fit:contain}}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-</style>
-</head>
-<body>
-<div class="stage">
- <div class="poster" id="poster">
-  <img class="scene" src="./assets/christmas-scene.png" alt="极光雪夜中的立体金红圣诞树，挂有四张照片，树下有礼物、雪人和驯鹿">
-  <canvas id="snow"></canvas>
-  <button class="hotspot photo1" data-photo="1" aria-label="放大第一张照片"></button>
-  <button class="hotspot photo2" data-photo="2" aria-label="放大第二张照片"></button>
-  <button class="hotspot photo3" data-photo="3" aria-label="放大第三张照片"></button>
-  <button class="hotspot photo4" data-photo="4" aria-label="放大第四张照片"></button>
-  <button class="hotspot gift" id="gift" aria-label="打开圣诞礼物"></button>
-  <button class="hotspot music" id="music" aria-label="播放或暂停音乐"></button>
-  <button class="hotspot photos-toggle" id="photoToggle" aria-label="显示或隐藏照片"></button>
-  <button class="hotspot bless" id="bless" aria-label="收下祝福"></button>
- </div>
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#061326;color:#fff0c8;font-family:Georgia,"Microsoft YaHei",serif}
+body{background:radial-gradient(ellipse at 50% 35%,#163e59,#061326 72%)}
+.aurora{position:fixed;inset:-25% -20% 40%;z-index:0;pointer-events:none;opacity:.55;filter:blur(42px);background:linear-gradient(110deg,transparent 12%,#00a88c55 28%,#24d9b877 42%,transparent 55%,#20aa9166 72%,transparent 88%);background-size:200% 100%;animation:aurora 25s ease-in-out infinite alternate}
+@keyframes aurora{from{background-position:0 50%;transform:rotate(-7deg)}to{background-position:100% 50%;transform:rotate(7deg)}}
+.stars{position:fixed;inset:0;z-index:0;pointer-events:none;background-image:radial-gradient(2px 2px at 12% 20%,#fff 99%,transparent),radial-gradient(1px 1px at 34% 12%,#ffe7aa 99%,transparent),radial-gradient(1.5px 1.5px at 71% 23%,#fff 99%,transparent),radial-gradient(2px 2px at 88% 57%,#ffe7aa 99%,transparent);background-size:280px 230px;animation:stars 55s linear infinite;opacity:.65}
+@keyframes stars{to{background-position:280px 230px}}
+#snow,#sparkles{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+#snow{z-index:5}#sparkles{z-index:4}
+.page{position:relative;z-index:1;width:100%;height:100dvh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:8px 8px 12px;overflow:hidden}
+h1{position:relative;z-index:6;margin:0 0 3px;font-size:clamp(25px,4vw,43px);letter-spacing:3px;color:#fff0c7;text-shadow:0 0 10px #ffdc91,0 0 24px #f2ae43;flex:none}
+.scene{position:relative;flex:1 1 auto;min-height:0;width:min(100%,calc((100dvh - 150px)*.802));max-width:calc(100dvh*.802);aspect-ratio:1170/1458;overflow:visible}
+.scene-img{display:block;width:100%;height:100%;object-fit:contain;filter:saturate(1.06)}
+/* Animated overlays sit above the realistic scene, rather than flattening the page into a poster. */
+.star-pulse{position:absolute;left:49.5%;top:1%;width:15%;height:13%;transform:translateX(-50%);border-radius:50%;background:radial-gradient(circle,#fff7c6aa 0, #ffd34d44 35%,transparent 72%);animation:pulse 3.4s ease-in-out infinite;pointer-events:none;mix-blend-mode:screen}
+@keyframes pulse{0%,100%{opacity:.45;transform:translateX(-50%) scale(.85)}50%{opacity:1;transform:translateX(-50%) scale(1.18)}}
+.ribbon-shimmer{position:absolute;inset:12% 17% 37%;pointer-events:none;opacity:.8;background:linear-gradient(110deg,transparent 0%,#fff6b566 45%,transparent 60%);background-size:220% 100%;mix-blend-mode:screen;mask-image:linear-gradient(transparent 0%,#000 8%,#000 90%,transparent);animation:shine 9s linear infinite}
+@keyframes shine{to{background-position:220% 0}}
+.photo-hit{position:absolute;z-index:7;cursor:pointer;border:0;background:transparent}
+.photo-hit:focus-visible{outline:2px solid #ffe6a0;border-radius:10px}
+.ph1{left:27%;top:27%;width:20%;height:15%}.ph2{left:54%;top:29%;width:20%;height:15%}.ph3{left:23%;top:48%;width:21%;height:17%}.ph4{left:57%;top:50%;width:21%;height:17%}
+.gift-hit{position:absolute;z-index:7;left:38%;top:68%;width:25%;height:17%;border:0;background:transparent;cursor:pointer}
+.gift-hit:focus-visible{outline:2px solid #ffe6a0}
+.wishes{flex:none;text-align:center;line-height:1.5;font-size:clamp(12px,1.8vw,18px);text-shadow:0 0 10px #ffce73;margin:2px 0 7px;z-index:6}
+.wishes strong{display:block;font-size:1.12em;letter-spacing:1px}
+.controls{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;z-index:8;flex:none}
+.control{border:1px solid #f4cf78;border-radius:28px;background:linear-gradient(145deg,#392916e8,#07182be8);color:#fff0c4;padding:9px 16px;font-size:13px;box-shadow:0 0 14px #ffc65c66;cursor:pointer}
+.lightbox,.modal{position:fixed;inset:0;z-index:20;display:none;align-items:center;justify-content:center;background:#020712ee;backdrop-filter:blur(9px);padding:20px}
+.lightbox.show,.modal.show{display:flex}
+.lightbox img{max-width:90vw;max-height:85vh;border:8px solid #ffe8ad;box-shadow:0 0 35px #ffcc65}
+.card{width:min(90vw,390px);padding:30px 22px;text-align:center;border:1px solid #f8d88c;border-radius:22px;background:linear-gradient(145deg,#123c35,#08172a);box-shadow:0 0 50px #ffca5b88;color:#fff0c8;animation:pop .5s ease}
+.card .emoji{font-size:64px;animation:bob 2.5s infinite}
+.card button{border:1px solid #f8d88c;background:#583b1b;color:#fff0c8;padding:10px 24px;border-radius:24px}
+@keyframes pop{from{opacity:0;transform:translateY(20px) scale(.9)}to{opacity:1;transform:none}}@keyframes bob{50%{transform:translateY(-9px) rotate(4deg)}}
+#toast{position:fixed;z-index:30;bottom:10px;left:50%;transform:translateX(-50%);background:#07182be8;border:1px solid #e9c66e;border-radius:25px;padding:8px 14px;font-size:12px;opacity:0;transition:opacity .25s;pointer-events:none}#toast.show{opacity:1}
+@media(max-width:600px){.page{padding:5px 4px 8px}h1{font-size:27px}.scene{width:min(100vw,calc((100dvh - 140px)*.802));max-width:100vw}.wishes{font-size:12px;margin-bottom:5px}.controls{gap:5px}.control{font-size:11px;padding:8px 10px}}
+@media(max-height:650px){h1{font-size:23px}.wishes{font-size:11px}.control{padding:6px 9px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+</style></head><body>
+<div class="aurora"></div><div class="stars"></div><canvas id="sparkles"></canvas><canvas id="snow"></canvas>
+<main class="page">
+<h1>Merry Christmas</h1>
+<section class="scene" id="scene">
+<img class="scene-img" src="./assets/winter-tree-scene.png" alt="极光雪夜中的真实立体圣诞树">
+<div class="star-pulse"></div><div class="ribbon-shimmer"></div>
+<button class="photo-hit ph1" data-photo="1" aria-label="放大第一张照片"></button>
+<button class="photo-hit ph2" data-photo="2" aria-label="放大第二张照片"></button>
+<button class="photo-hit ph3" data-photo="3" aria-label="放大第三张照片"></button>
+<button class="photo-hit ph4" data-photo="4" aria-label="放大第四张照片"></button>
+<button class="gift-hit" id="gift" aria-label="点击打开礼物"></button>
+</section>
+<div class="wishes"><strong>圣诞快乐 wzj ♡</strong>愿所有美好如期而至 · 愿你卸下所有疲惫仍然是少年</div>
+<div class="controls">
+<button class="control" id="music">♫ 播放音乐</button>
+<button class="control" id="photos">▣ 照片：显示</button>
+<button class="control" id="bless">🎁 收下祝福</button>
 </div>
-<audio id="audio" src="./media/christmas-music.mp3" preload="auto" loop></audio>
+</main>
+<audio id="audio" src="./media/christmas-music.mp3" loop preload="none"></audio>
 <div class="lightbox" id="lightbox"><img alt="照片放大预览"></div>
-<div class="surprise" id="surprise"><div class="card"><div class="emoji">🎁</div><h2>给你的圣诞惊喜</h2><p>愿新的一年，平安喜乐，心想事成。<br>愿所有美好如期而至。</p><button id="close">收下惊喜</button></div></div>
-<div class="lightbox" id="blessing"><div class="card"><div class="emoji">✨</div><h2>圣诞快乐 wzj ♡</h2><p>愿所有美好如期而至<br>愿你卸下所有疲惫仍然是少年</p><button id="closeBless">谢谢祝福</button></div></div>
-<div id="toast"></div>
+<div class="modal" id="modal"><div class="card"><div class="emoji">🎁</div><h2>给你的圣诞惊喜</h2><p>愿新的一年，平安喜乐，心想事成。<br>愿所有美好如期而至。</p><button id="close">收下惊喜</button></div></div>
+<div class="modal" id="blessing"><div class="card"><div class="emoji">✨</div><h2>圣诞快乐 wzj ♡</h2><p>愿你卸下所有疲惫，仍然是少年。</p><button id="closeBless">谢谢祝福</button></div></div><div id="toast"></div>
 <script>
-const $=s=>document.querySelector(s),toast=$('#toast');
-let toastTimer;function say(t){toast.textContent=t;toast.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>toast.classList.remove('show'),1800)}
-document.querySelectorAll('[data-photo]').forEach(b=>b.addEventListener('click',()=>{
- const n=b.dataset.photo,box=$('#lightbox');box.querySelector('img').src=`./photos/photo-${n}.jpg`;box.classList.add('show');
-}));
-$('#lightbox').addEventListener('click',e=>{if(e.target.id==='lightbox')e.currentTarget.classList.remove('show')});
-let playing=false;$('#music').addEventListener('click',async()=>{
- const a=$('#audio');if(!playing){try{await a.play();playing=true;say('♫ 音乐播放中')}catch(e){say('请再次点击播放音乐')}}else{a.pause();playing=false;say('音乐已暂停')}
-});
-let visible=true;$('#photoToggle').addEventListener('click',()=>{visible=!visible;document.querySelectorAll('[data-photo]').forEach(b=>b.style.display=visible?'block':'none');say(visible?'照片已显示':'照片已隐藏')});
-$('#gift').addEventListener('click',()=>$('#surprise').classList.add('show'));
-$('#close').addEventListener('click',()=>$('#surprise').classList.remove('show'));
-$('#surprise').addEventListener('click',e=>{if(e.target.id==='surprise')e.currentTarget.classList.remove('show')});
-$('#bless').addEventListener('click',()=>$('#blessing').classList.add('show'));
-$('#closeBless').addEventListener('click',()=>$('#blessing').classList.remove('show'));
-document.addEventListener('keydown',e=>{if(e.key==='Escape'){document.querySelectorAll('.lightbox,.surprise').forEach(x=>x.classList.remove('show'))}});
-
-// Soft layered snowfall over the illustrated scene.
-const c=$('#snow'),ctx=c.getContext('2d');let w=0,h=0,flakes=[];
-function resize(){const r=$('#poster').getBoundingClientRect(),d=Math.min(2,devicePixelRatio||1);w=r.width;h=r.height;c.width=w*d;c.height=h*d;c.style.width=w+'px';c.style.height=h+'px';ctx.setTransform(d,0,0,d,0,0);flakes=Array.from({length:115},()=>({x:Math.random()*w,y:Math.random()*h,r:.5+Math.random()*2.1,v:.25+Math.random()*.7,dx:(Math.random()-.5)*.35,a:.25+Math.random()*.65}))}
-new ResizeObserver(resize).observe($('#poster'));resize();
-function frame(){ctx.clearRect(0,0,w,h);for(const f of flakes){f.y+=f.v;f.x+=f.dx;if(f.y>h+5){f.y=-5;f.x=Math.random()*w}if(f.x<-5)f.x=w+5;if(f.x>w+5)f.x=-5;ctx.beginPath();ctx.arc(f.x,f.y,f.r,0,Math.PI*2);ctx.fillStyle=`rgba(255,250,239,${f.a})`;ctx.shadowBlur=5;ctx.shadowColor='#fff';ctx.fill()}requestAnimationFrame(frame)}frame();
-</script>
-</body>
-</html>
+const $=s=>document.querySelector(s),toast=$('#toast');let timer;
+function say(s){toast.textContent=s;toast.classList.add('show');clearTimeout(timer);timer=setTimeout(()=>toast.classList.remove('show'),1700)}
+document.querySelectorAll('[data-photo]').forEach(b=>b.onclick=()=>{const l=$('#lightbox');l.querySelector('img').src=`./photos/photo-${b.dataset.photo}.jpg`;l.classList.add('show')});
+$('#lightbox').onclick=e=>{if(e.target.id==='lightbox')e.currentTarget.classList.remove('show')};
+let playing=false;$('#music').onclick=async()=>{const a=$('#audio');if(!playing){try{await a.play();playing=true;$('#music').textContent='♫ 暂停音乐'}catch(e){say('请再次点击播放')}}else{a.pause();playing=false;$('#music').textContent='♫ 播放音乐'}};
+let shown=true;$('#photos').onclick=()=>{shown=!shown;document.querySelectorAll('[data-photo]').forEach(x=>x.style.display=shown?'block':'none');$('#photos').textContent=shown?'▣ 照片：显示':'▣ 照片：隐藏';say(shown?'照片已显示':'照片已隐藏')};
+$('#gift').onclick=()=>$('#modal').classList.add('show');$('#close').onclick=()=>$('#modal').classList.remove('show');$('#modal').onclick=e=>{if(e.target.id==='modal')e.currentTarget.classList.remove('show')};
+$('#bless').onclick=()=>$('#blessing').classList.add('show');$('#closeBless').onclick=()=>$('#blessing').classList.remove('show');
+document.addEventListener('keydown',e=>{if(e.key==='Escape')document.querySelectorAll('.lightbox,.modal').forEach(x=>x.classList.remove('show'))});
+// Independent animation canvas: flakes in multiple depths and drifting gold motes.
+function setupCanvas(id,count,gold){const c=document.getElementById(id),ctx=c.getContext('2d');let w,h,items=[];
+function resize(){const d=Math.min(2,devicePixelRatio||1);w=innerWidth;h=innerHeight;c.width=w*d;c.height=h*d;ctx.setTransform(d,0,0,d,0,0);items=Array.from({length:count},()=>({x:Math.random()*w,y:Math.random()*h,r:gold?.8+Math.random()*2:.5+Math.random()*2.4,v:gold?.15+Math.random()*.35:.35+Math.random()*1.1,dx:(Math.random()-.5)*(gold?.35:.6),a:.25+Math.random()*.7,p:Math.random()*6.28}))}
+resize();window.addEventListener('resize',resize);
+function draw(){ctx.clearRect(0,0,w,h);for(const p of items){p.y+=p.v;p.x+=p.dx+Math.sin(p.p+=.012)*.12;if(p.y>h+6){p.y=-6;p.x=Math.random()*w}if(p.x<-6)p.x=w+6;if(p.x>w+6)p.x=-6;ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);ctx.fillStyle=gold?`rgba(255,218,132,${p.a*(.55+.45*Math.sin(p.p))})`:`rgba(255,251,241,${p.a})`;ctx.shadowBlur=gold?12:5;ctx.shadowColor=gold?'#ffd46e':'#fff';ctx.fill()}requestAnimationFrame(draw)}draw()}
+setupCanvas('snow',145,false);setupCanvas('sparkles',38,true);
+</script></body></html>

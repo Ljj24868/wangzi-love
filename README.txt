@@ -1,5 +1,4 @@
-真实立体圣诞树网页部署包
-1. 将 index.html、assets、photos、media 一起上传到 GitHub 仓库根目录。
-2. 保持 GitHub Pages 指向 main 分支 / (root)。
-3. 打开网页后，点击底部音乐区域即可播放；点击四个照片相框可放大；点击中央礼物盒触发惊喜。
-说明：场景图作为视觉主体，照片热点、礼物、音乐、祝福与飘雪为网页交互层。
+动态网页部署说明
+上传 index.html、assets/、photos/、media/ 到 GitHub 仓库根目录，覆盖同名旧文件。
+GitHub Pages 选择 main 分支 / (root)。
+页面不是单张海报：极光、星空、双层飘雪、金色粒子、星星呼吸光、彩带流光均由 CSS/Canvas 实时动画；照片可点击放大，礼物和祝福按钮有交互，音乐需用户点击播放。
