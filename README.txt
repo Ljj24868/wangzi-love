@@ -1,21 +1,8 @@
-方案一风格的个人定制版（基于其公开 README 所描述的 TREE / SCATTER / FOCUS 交互模式重新实现）
-文件：
-- index.html：Three.js 3D 粒子树、交互与动画
-- photos/photo-1.jpg ... photo-4.jpg：用户提供的四张照片
-- media/christmas-music.mp3：用户提供的音乐
-
-交互：
-- TREE：粒子聚合成圣诞树
-- SCATTER：粒子散开，照片分布在树周围
-- FOCUS：聚焦当前照片
-- 鼠标拖动旋转、滚轮缩放
-- 点击照片查看大图
-- ← / → 切换聚焦照片
-- 1 / 2 / 3 切换 TREE / SCATTER / FOCUS
-- H 隐藏/显示标题与控制区
-- 音乐需用户点击播放（浏览器自动播放限制）
-
-部署：
-将 index.html、photos/、media/ 上传到 GitHub 仓库根目录。GitHub Pages 选择 main 分支 / (root)。
-注意：Three.js 通过 jsDelivr CDN 加载，需要联网。此版本没有启用摄像头手势权限。
-源项目：https://github.com/TpppT/merry-christmas-tree
+个人定制版：基于用户上传的方案一原始 index(3).html 修改。
+保留原项目代码中的 Three.js 场景、TREE / SCATTER / FOCUS 状态机、MediaPipe 手势识别、手势平滑与防抖、Bloom 后期效果、照片上传功能。
+修改内容：
+1. 将原本的默认 JOYEUX NOEL 占位照片替换为四张已提供的个人照片，默认从 ./photos/photo-1.jpg 至 photo-4.jpg 加载。
+2. 添加圣诞音乐按钮，播放 ./media/christmas-music.mp3；因浏览器自动播放限制，需要用户点击播放。
+3. 适配手机屏幕的标题与摄像头预览尺寸。
+部署：将 index.html、photos/、media/ 一起上传到 GitHub 仓库根目录。不要只上传 HTML，否则照片与音乐路径无法加载。
+建议使用 GitHub Pages HTTPS，以便浏览器允许摄像头手势识别。
