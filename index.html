@@ -1,90 +1,69 @@
 <!doctype html>
-<html lang="zh-CN">
-<head>
+<html lang="zh-CN"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<meta name="theme-color" content="#03050b"><title>圣诞快乐 wzj</title>
+<meta name="theme-color" content="#03040a"><title>圣诞快乐 wzj</title>
 <style>
-*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#02040a;color:#f8f4e9;font-family:system-ui,"Microsoft YaHei",sans-serif}
-#scene{position:fixed;inset:0;width:100%;height:100%;touch-action:none}
-.sky{position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 55%,rgba(18,30,50,.36),transparent 55%),radial-gradient(ellipse at 50% 100%,rgba(26,18,8,.2),transparent 38%)}
-header{position:fixed;top:4vh;left:0;right:0;text-align:center;pointer-events:none;z-index:2;text-shadow:0 0 14px #e5c879,0 0 32px #9b7a38}
-h1{font-family:"Brush Script MT","Segoe Script","Apple Chancery",cursive;font-style:italic;font-size:clamp(30px,5vw,54px);font-weight:500;letter-spacing:.04em;margin:0;color:#fff4d5;animation:shine 3s ease-in-out infinite}
-.wish{font-size:clamp(12px,2vw,17px);line-height:1.9;white-space:pre-line;color:#f4e9d2;margin-top:10px;text-shadow:0 0 12px #d6b86d}
-@keyframes shine{0%,100%{opacity:.76;filter:drop-shadow(0 0 5px #d7b66b)}50%{opacity:1;filter:drop-shadow(0 0 17px #fff0bd)}}
-#photos{position:fixed;inset:0;z-index:3;display:none;pointer-events:none}
-.photo{position:absolute;width:clamp(54px,7vw,82px);height:clamp(66px,8.5vw,98px);object-fit:cover;padding:4px 4px 8px;background:linear-gradient(135deg,#fff8dc,#c6a86b,#fff);border-radius:4px;box-shadow:0 0 15px #e6c87899;pointer-events:auto;cursor:zoom-in}
-.photo:before{content:"";position:absolute}
-#toolbar{position:fixed;z-index:5;bottom:max(18px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);width:min(94vw,720px);display:flex;justify-content:center;gap:9px;flex-wrap:wrap;padding:10px 8px;border:1px solid #bda66a55;border-radius:22px;background:rgba(4,10,12,.76);backdrop-filter:blur(12px);box-shadow:0 0 30px #000b}
-button,.download{font-size:clamp(11px,1.8vw,14px);border:1px solid #c7b47788;border-radius:999px;padding:10px 15px;background:linear-gradient(135deg,#172b1c,#101a12);color:#f9edc9;text-decoration:none;cursor:pointer;white-space:nowrap}
-button.active{background:linear-gradient(135deg,#405c23,#1d351b);box-shadow:0 0 16px #c3dc75aa}
-.download{background:linear-gradient(135deg,#735426,#392a17);border-color:#e9c16a}
-#status{position:fixed;bottom:calc(max(18px,env(safe-area-inset-bottom)) + 66px);left:0;right:0;text-align:center;font-size:10px;color:#c5b98d;z-index:4;pointer-events:none}
-#lightbox{display:none;position:fixed;inset:0;z-index:10;background:#000e;align-items:center;justify-content:center;padding:20px}
-#lightbox img{max-width:92vw;max-height:88vh;border:5px solid #f5e9c9;border-radius:5px}
-#blessing{display:none;position:fixed;inset:0;z-index:9;background:#02040bee;align-items:center;justify-content:center;text-align:center;padding:20px}
-#blessing .card{border:1px solid #d6bd78;border-radius:18px;padding:30px 24px;background:linear-gradient(145deg,#132018,#090e12);line-height:2.2;box-shadow:0 0 35px #c5a45a55}
-#blessing h2{font-family:"Brush Script MT","Segoe Script",cursive;font-style:italic;color:#fff0bd;font-size:38px}
-@media(max-width:560px){header{top:5vh}#toolbar{gap:6px;padding:8px 5px}button,.download{padding:9px 11px}}
-</style></head>
-<body>
-<canvas id="scene"></canvas><div class="sky"></div>
-<header><h1>Merry Christmas</h1><div class="wish">圣诞快乐 wzj
-愿所有美好如期而至
-愿你卸下所有疲惫仍然是少年</div></header>
-<div id="photos"></div><div id="status">星芒手势控制：点击「手势控制」后，在圣诞树周围滑动或拖动</div>
-<div id="toolbar">
- <button id="gesture">✧ 手势控制</button>
- <button id="photoBtn">▧ 显示照片</button>
- <button id="musicBtn">♫ 播放音乐</button>
- <button id="blessBtn">♡ 圣诞祝福</button>
- <a class="download" href="./media/christmas-full.mp4" download="圣诞快乐-wzj-完整网页动画.mp4">↓ 下载完整视频</a>
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#02040a;color:#fff}
+#stage{position:fixed;inset:0;background:#02040a;display:grid;place-items:center}
+#art{width:100%;height:100%;object-fit:contain;display:block;user-select:none}
+#fx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.hit{position:absolute;border:0;background:transparent;padding:0;cursor:pointer;z-index:4}
+#photos{position:absolute;inset:0;z-index:5;display:none;pointer-events:none}
+.photo{position:absolute;width:clamp(54px,7vw,112px);height:clamp(68px,9vw,136px);object-fit:cover;border:4px solid #f8e9bd;border-bottom-width:10px;border-radius:3px;box-shadow:0 0 22px #ffce68;pointer-events:auto;cursor:zoom-in}
+#gestureStatus{position:absolute;left:50%;top:86%;transform:translateX(-50%);font:12px system-ui;color:#ffe7ad;text-shadow:0 1px 5px #000;z-index:6;pointer-events:none;opacity:0;transition:opacity .3s}
+#modal{display:none;position:absolute;inset:0;z-index:10;background:#02040beF;align-items:center;justify-content:center;text-align:center;padding:20px}
+#modal .box{padding:28px 24px;border:1px solid #d7b86b;border-radius:18px;background:linear-gradient(145deg,#172033,#090d17);box-shadow:0 0 36px #e5b95c55;font:clamp(16px,2vw,24px)/2 system-ui;color:#fff1d0}
+#modal button{margin-top:16px;border:1px solid #e7c879;border-radius:22px;padding:8px 22px;background:#302719;color:#fff0c5;font-size:16px}
+#lightbox{display:none;position:absolute;inset:0;z-index:11;background:#000e;align-items:center;justify-content:center}
+#lightbox img{max-width:90%;max-height:90%;border:5px solid #fff0c9}
+@media(max-aspect-ratio:4/5){#art{width:auto;height:100%;max-width:100%;object-fit:contain}}
+</style></head><body>
+<div id="stage">
+<img id="art" src="./reference-scene.jpg" alt="粒子圣诞树：星空、金蓝螺旋、星芒与祝福">
+<canvas id="fx"></canvas>
+<div id="gestureStatus">手势控制已开启：在圣诞树周围滑动，调整星芒光效</div>
+<div id="photos"></div>
+<div id="modal"><div class="box">圣诞快乐 wzj<br>愿所有美好如期而至<br>愿你卸下所有疲惫仍然是少年<br><button id="close">收下祝福</button></div></div>
+<div id="lightbox"><img alt="照片预览"></div>
+<!-- invisible hit areas precisely overlay the visible buttons in the reference artwork -->
+<button class="hit" id="photoHit" aria-label="显示照片" style="left:11.2%;top:87.8%;width:18%;height:8%"></button>
+<button class="hit" id="musicHit" aria-label="播放音乐" style="left:30.3%;top:87.8%;width:18%;height:8%"></button>
+<button class="hit" id="blessHit" aria-label="圣诞祝福" style="left:49.1%;top:87.8%;width:17.5%;height:8%"></button>
+<a class="hit" id="downloadHit" aria-label="下载完整视频" href="./media/christmas-full.mp4" download="圣诞快乐-wzj-完整网页视频.mp4" style="left:67.5%;top:87.8%;width:21%;height:8%"></a>
+<button class="hit" id="gestureHit" aria-label="手势控制" style="left:28%;top:75.5%;width:45%;height:11%"></button>
 </div>
-<div id="blessing"><div class="card"><h2>Merry Christmas</h2><strong>圣诞快乐 wzj</strong><br>愿所有美好如期而至<br>愿你卸下所有疲惫仍然是少年<br><button id="closeBless">收下祝福</button></div></div>
-<div id="lightbox"><img alt="照片放大"></div>
 <script>
-(()=>{
-const c=document.getElementById('scene'),ctx=c.getContext('2d');let W,H,D=1,rot=0,halo=0,gesture=false,drag=false,lastX=0,lastY=0,paused=false;
-const rand=(a,b)=>a+Math.random()*(b-a);
-function resize(){D=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;c.width=W*D;c.height=H*D;ctx.setTransform(D,0,0,D,0,0)}addEventListener('resize',resize);resize();
-const stars=Array.from({length:330},()=>({x:Math.random(),y:Math.random(),r:rand(.35,1.5),p:rand(0,6.28)}));
-const particles=Array.from({length:3600},(_,i)=>{let u=Math.random(),a=Math.random()*Math.PI*2;let r=(1-u)*.34*rand(.68,1.1);return {u,a,r,tw:rand(0,6.28),sz:rand(.45,1.55),h:[42,48,56,110,155,185,205,280,330][i%9]};});
-const petals=Array.from({length:70},()=>({x:Math.random(),y:Math.random(),s:rand(2,4.5),a:rand(0,6.28),v:rand(.08,.24),h:rand(320,350)}));
-const meteors=Array.from({length:5},()=>({x:rand(-.2,1.2),y:rand(-.3,.5),delay:rand(0,1),len:rand(45,105)}));
-function starburst(x,y,r,t){ctx.save();ctx.translate(x,y);ctx.rotate(t*1.2+halo);ctx.shadowColor='#ffeaa1';ctx.shadowBlur=30;let g=ctx.createRadialGradient(0,0,1,0,0,r*2.5);g.addColorStop(0,'#fff');g.addColorStop(.25,'#fff0b1');g.addColorStop(1,'rgba(255,197,79,0)');ctx.fillStyle=g;ctx.beginPath();ctx.arc(0,0,r*2.5,0,6.28);ctx.fill();for(let i=0;i<12;i++){let a=i*Math.PI/6,rr=i%3===0?r*2.8:r*1.45;ctx.beginPath();ctx.moveTo(Math.cos(a)*r*.15,Math.sin(a)*r*.15);ctx.lineTo(Math.cos(a)*rr,Math.sin(a)*rr);ctx.strokeStyle='#fff5ce';ctx.lineWidth=i%3===0?2:1;ctx.stroke()}ctx.restore()}
-function draw(t){
- if(!paused)rot+=.00028;
- ctx.clearRect(0,0,W,H);let bg=ctx.createRadialGradient(W*.5,H*.55,5,W*.5,H*.55,Math.max(W,H)*.72);bg.addColorStop(0,'#111a20');bg.addColorStop(.38,'#070b12');bg.addColorStop(1,'#010207');ctx.fillStyle=bg;ctx.fillRect(0,0,W,H);
- stars.forEach(s=>{let a=.2+.7*(.5+.5*Math.sin(t*.001+s.p));ctx.fillStyle=`rgba(235,239,235,${a})`;ctx.beginPath();ctx.arc(s.x*W,s.y*H,s.r,0,6.28);ctx.fill()});
- const cx=W*.5,cy=H*.57,th=Math.min(H*.48,W*.8),top=cy-th*.49,R=th*.36;
- // particle tree body: dense sparkling points, not a line cone
- particles.forEach((p,i)=>{let a=p.a+rot*1.7+Math.sin(t*.001+p.tw)*.025;let r=p.r*th;let x=cx+Math.cos(a)*r,y=top+th*(.07+p.u*.88)+Math.sin(a)*r*.14;let tw=.45+.55*(.5+.5*Math.sin(t*.003+p.tw));let color=`hsla(${p.h},95%,${66+tw*25}%,${.48+tw*.5})`;ctx.fillStyle=color;ctx.shadowColor=color;ctx.shadowBlur=2+tw*5;ctx.beginPath();ctx.arc(x,y,p.sz*(.65+tw*.55),0,6.28);ctx.fill()});
- // golden and icy blue spiral ribbon around the particle tree
- for(let k=0;k<3;k++){ctx.beginPath();for(let i=0;i<=700;i++){let u=i/700,a=u*Math.PI*2*5.5+rot*1.4+halo+k*2.1,r=R*(1-u)*(.98-k*.08);let x=cx+Math.cos(a)*r,y=top+th*(.08+u*.88)+Math.sin(a)*r*.12;if(i===0)ctx.moveTo(x,y);else ctx.lineTo(x,y)}ctx.strokeStyle=['rgba(255,211,105,.9)','rgba(106,174,255,.72)','rgba(255,244,206,.5)'][k];ctx.lineWidth=k===0?1.7:1;ctx.shadowColor=ctx.strokeStyle;ctx.shadowBlur=12;ctx.stroke()}
- // ornaments and a red bow
- for(let i=0;i<14;i++){let u=(i*.071+.12)%1,a=i*2.4+rot*1.5,r=R*(1-u)*.88,x=cx+Math.cos(a)*r,y=top+th*(.1+u*.82);ctx.beginPath();ctx.arc(x,y,2.4,0,6.28);ctx.fillStyle=i%3?'#ffe9a9':'#ff536d';ctx.shadowColor=ctx.fillStyle;ctx.shadowBlur=10;ctx.fill()}
- ctx.save();ctx.translate(cx,top+th*.26);ctx.fillStyle='#e51e3b';ctx.shadowColor='#ff7185';ctx.shadowBlur=12;ctx.beginPath();ctx.moveTo(0,0);ctx.bezierCurveTo(-28,-22,-35,12,-2,12);ctx.bezierCurveTo(0,25,0,25,2,12);ctx.bezierCurveTo(35,12,28,-22,0,0);ctx.fill();ctx.restore();
- // top star and floor orbit
- starburst(cx,top+th*.035,Math.max(8,th*.025),t);
- for(let j=0;j<4;j++){ctx.beginPath();ctx.ellipse(cx,cy+th*.46,th*(.32+j*.055),th*(.025+j*.009),0,0,6.28);ctx.strokeStyle=`rgba(230,190,105,${.36-j*.06})`;ctx.lineWidth=1;ctx.shadowColor='#e9c56d';ctx.shadowBlur=8;ctx.stroke()}
- // meteors
- meteors.forEach((m,i)=>{let q=(t*.00013+m.delay)%1.1;if(q>.42)return;let x=((m.x+q*.9)%1.25)*W,y=(m.y+q*.5)*H;let g=ctx.createLinearGradient(x-m.len,y-m.len*.35,x,y);g.addColorStop(0,'rgba(180,210,255,0)');g.addColorStop(1,'rgba(255,245,220,.95)');ctx.strokeStyle=g;ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(x-m.len,y-m.len*.35);ctx.lineTo(x,y);ctx.stroke()});
- // falling petals
- petals.forEach(p=>{if(!paused){p.y+=p.v/H*1.3;p.x+=Math.sin(t*.001+p.a)*.00045;p.a+=.012;if(p.y>1.05){p.y=-.05;p.x=Math.random()}}ctx.save();ctx.translate(p.x*W,p.y*H);ctx.rotate(p.a);ctx.fillStyle=`hsla(${p.h},90%,78%,.8)`;ctx.shadowColor='#ffa5d7';ctx.shadowBlur=7;ctx.beginPath();ctx.ellipse(0,0,p.s*.6,p.s*1.4,.25,0,6.28);ctx.fill();ctx.restore()});
- requestAnimationFrame(draw)
-}requestAnimationFrame(draw);
-// Gesture mode: drag around tree to rotate the star halo and change its sparkle intensity.
-const gb=document.getElementById('gesture');gb.onclick=()=>{gesture=!gesture;gb.classList.toggle('active',gesture);document.getElementById('status').textContent=gesture?'手势已开启：在树周围按住并滑动，可旋转星芒光环':'手势控制已关闭'};
-c.addEventListener('pointerdown',e=>{if(!gesture)return;drag=true;lastX=e.clientX;lastY=e.clientY;c.setPointerCapture(e.pointerId)});
-c.addEventListener('pointermove',e=>{if(!drag||!gesture)return;let dx=e.clientX-lastX,dy=e.clientY-lastY;halo+=dx*.012;lastX=e.clientX;lastY=e.clientY});
-const end=()=>drag=false;c.addEventListener('pointerup',end);c.addEventListener('pointercancel',end);
-// first-uploaded music only
-const audio=new Audio('./media/background.mp3');audio.loop=true;let playing=false;
-document.getElementById('musicBtn').onclick=async()=>{try{if(!playing){await audio.play();playing=true;document.getElementById('musicBtn').textContent='♫ 暂停音乐'}else{audio.pause();playing=false;document.getElementById('musicBtn').textContent='♫ 播放音乐'}}catch(e){document.getElementById('status').textContent='请确认 media/background.mp3 已上传'}};
-// photo ornaments: hidden until manually enabled
-const layer=document.getElementById('photos'),pos=[[50,30],[38,47],[62,49],[50,65]];let shown=false;
-pos.forEach((p,i)=>{let im=document.createElement('img');im.className='photo';im.src=`./photos/photo-${i+1}.jpg`;im.style.left=p[0]+'%';im.style.top=p[1]+'%';im.style.transform='translate(-50%,-50%)';im.onclick=()=>{let lb=document.getElementById('lightbox');lb.querySelector('img').src=im.src;lb.style.display='flex'};layer.append(im)});
-document.getElementById('photoBtn').onclick=()=>{shown=!shown;layer.style.display=shown?'block':'none';document.getElementById('photoBtn').textContent=shown?'▧ 隐藏照片':'▧ 显示照片'};
+(()=> {
+const art=document.getElementById('art'), fx=document.getElementById('fx'), c=fx.getContext('2d');
+let w=0,h=0,dpr=1,gesture=false,drag=false,angle=0,playing=false;
+function resize(){dpr=Math.min(devicePixelRatio||1,2);w=innerWidth;h=innerHeight;fx.width=w*dpr;fx.height=h*dpr;fx.style.width=w+'px';fx.style.height=h+'px';c.setTransform(dpr,0,0,dpr,0,0)}
+addEventListener('resize',resize);resize();
+const glints=Array.from({length:85},()=>({x:Math.random(),y:Math.random(),r:Math.random()*2+0.5,p:Math.random()*6.28}));
+let petals=Array.from({length:32},()=>({x:Math.random(),y:Math.random(),s:2+Math.random()*4,a:Math.random()*6.28,v:.15+Math.random()*.35}));
+function render(t){c.clearRect(0,0,w,h);
+ glints.forEach(g=>{let a=.2+.8*(.5+.5*Math.sin(t*.002+g.p));c.fillStyle=`rgba(255,238,192,${a*.8})`;c.shadowColor='#ffe8a4';c.shadowBlur=5;c.beginPath();c.arc(g.x*w,g.y*h,g.r,0,Math.PI*2);c.fill()});
+ // interactive halo rays around tree star: rotate with finger drag
+ let cx=w*.5,cy=h*.105,rot=angle+t*.0002;
+ c.save();c.translate(cx,cy);c.rotate(rot);
+ for(let i=0;i<16;i++){let a=i*Math.PI/8,rr=i%4===0?34:20;c.beginPath();c.moveTo(Math.cos(a)*5,Math.sin(a)*5);c.lineTo(Math.cos(a)*rr,Math.sin(a)*rr);c.strokeStyle='rgba(255,226,153,.38)';c.lineWidth=i%4===0?2:1;c.shadowColor='#ffd875';c.shadowBlur=12;c.stroke()}
+ c.restore();
+ petals.forEach(p=>{p.y+=p.v*.0005;if(p.y>1.03){p.y=-.03;p.x=Math.random()}let x=p.x*w,y=p.y*h;c.save();c.translate(x,y);c.rotate(p.a+t*.0004);c.fillStyle='rgba(255,139,187,.66)';c.shadowColor='#ff9cc7';c.shadowBlur=9;c.beginPath();c.ellipse(0,0,p.s*.7,p.s*1.7,.3,0,Math.PI*2);c.fill();c.restore()});
+ requestAnimationFrame(render)}
+requestAnimationFrame(render);
+const status=document.getElementById('gestureStatus');
+document.getElementById('gestureHit').addEventListener('click',()=>{gesture=!gesture;status.style.opacity=gesture?1:0;status.textContent=gesture?'手势控制已开启：在圣诞树周围滑动，调整星芒光效':'手势控制已关闭'});
+fx.style.pointerEvents='auto';fx.style.touchAction='none';
+fx.addEventListener('pointerdown',e=>{if(!gesture)return;drag=true;fx.setPointerCapture(e.pointerId)});
+fx.addEventListener('pointermove',e=>{if(drag&&gesture)angle+=(e.movementX||0)*.012});
+['pointerup','pointercancel'].forEach(ev=>fx.addEventListener(ev,()=>drag=false));
+const photos=document.getElementById('photos');let shown=false;
+const positions=[[47,35],[58,46],[40,56],[62,62]];
+positions.forEach((p,i)=>{let im=document.createElement('img');im.className='photo';im.src=`./photos/photo-${i+1}.jpg`;im.style.left=p[0]+'%';im.style.top=p[1]+'%';im.style.transform='translate(-50%,-50%)';im.onclick=()=>{let lb=document.getElementById('lightbox');lb.querySelector('img').src=im.src;lb.style.display='flex'};photos.append(im)});
+document.getElementById('photoHit').onclick=()=>{shown=!shown;photos.style.display=shown?'block':'none';status.textContent=shown?'照片已显示':'照片已隐藏';status.style.opacity=1;setTimeout(()=>status.style.opacity=gesture?1:0,1600)};
 document.getElementById('lightbox').onclick=()=>document.getElementById('lightbox').style.display='none';
-document.getElementById('blessBtn').onclick=()=>document.getElementById('blessing').style.display='flex';document.getElementById('closeBless').onclick=()=>document.getElementById('blessing').style.display='none';
+const audio=new Audio('./media/background.mp3');audio.loop=true;
+document.getElementById('musicHit').onclick=async()=>{try{if(!playing){await audio.play();playing=true}else{audio.pause();playing=false}}catch(e){status.textContent='请确认音乐文件已上传';status.style.opacity=1}};
+document.getElementById('blessHit').onclick=()=>document.getElementById('modal').style.display='flex';
+document.getElementById('close').onclick=()=>document.getElementById('modal').style.display='none';
 })();
 </script></body></html>
